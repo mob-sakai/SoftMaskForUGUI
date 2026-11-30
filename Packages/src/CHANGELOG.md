@@ -1,3 +1,22 @@
+# [3.8.0](https://github.com/mob-sakai/SoftMaskForUGUI/compare/3.7.0...3.8.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* stereo rendering is not working ([af3c763](https://github.com/mob-sakai/SoftMaskForUGUI/commit/af3c7631a7f256b871202ad5be98396ea6a1e727)), closes [#266](https://github.com/mob-sakai/SoftMaskForUGUI/issues/266)
+* synchronize frame cache access ([ca7edfb](https://github.com/mob-sakai/SoftMaskForUGUI/commit/ca7edfba3572f97ac114f487ebd00e463e689b7b)), closes [#270](https://github.com/mob-sakai/SoftMaskForUGUI/issues/270)
+
+
+### Features
+
+* added partial support for multiple displays ([03dcffd](https://github.com/mob-sakai/SoftMaskForUGUI/commit/03dcffdb89d2f4f0f79692286f0f6cadee847036)), closes [#264](https://github.com/mob-sakai/SoftMaskForUGUI/issues/264)
+* batch SoftMaskable hierarchy updates ([88e077c](https://github.com/mob-sakai/SoftMaskForUGUI/commit/88e077cd25760ddaac4bd12251aae25eefa492b8)), closes [#225](https://github.com/mob-sakai/SoftMaskForUGUI/issues/225) [#246](https://github.com/mob-sakai/SoftMaskForUGUI/issues/246)
+
+
+### Performance Improvements
+
+* stop polling for a graphic on every SoftMaskable without one ([b4b52a0](https://github.com/mob-sakai/SoftMaskForUGUI/commit/b4b52a045622fd06d4b222a86898175a204b7df9))
+
 # [3.7.0](https://github.com/mob-sakai/SoftMaskForUGUI/compare/3.6.7...3.7.0) (2026-11-17)
 
 

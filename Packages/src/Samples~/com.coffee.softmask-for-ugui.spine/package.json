@@ -2,7 +2,7 @@
   "name": "com.coffee.softmask-for-ugui.spine",
   "displayName": "UI Soft Mask - Spine Support",
   "description": "An extension for UI Soft Mask that adds Spine support.",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "unity": "2017.3",
   "license": "MIT",
   "repository": {
