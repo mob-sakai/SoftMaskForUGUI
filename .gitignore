@@ -1,8 +1,9 @@
 # Windows
 Thumbs.db
 Desktop.ini
-/*.csproj
-/*.sln
+*.csproj
+*.sln
+*.slnx
 
 # macOS
 .DS_Store
@@ -11,9 +12,9 @@ Desktop.ini
 *.swp
 
 # Unity
-/Logs
-/Library
-/Temp
+Logs/
+Library/
+Temp/
 Assets/Plugins.meta
 Assets/Plugins/
 
@@ -26,7 +27,8 @@ bin/
 UserSettings/
 *.app/
 Build/
-Assets/Samples*
-UniversalTestProject/Screenshots/*
+**/Assets/Samples/
+**/Assets/Samples.meta
+Screenshots/
 README_jp.md
 README_jp.md.meta

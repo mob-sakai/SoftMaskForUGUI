@@ -579,21 +579,23 @@ namespace Coffee.UISoftMask
 
         public override bool IsRaycastLocationValid(Vector2 sp, Camera eventCamera)
         {
-            if (FrameCache.TryGet(this, nameof(IsRaycastLocationValid), out bool valid))
+            var eventCameraId = eventCamera != null ? eventCamera.GetHashCode() : 0;
+            var cacheKey = (sp, eventCameraId).GetHashCode();
+            if (FrameCache.TryGet(this, nameof(IsRaycastLocationValid), cacheKey, out bool valid))
             {
                 return valid;
             }
 
             if (!isActiveAndEnabled)
             {
-                FrameCache.Set(this, nameof(IsRaycastLocationValid), true);
+                FrameCache.Set(this, nameof(IsRaycastLocationValid), cacheKey, true);
                 return true;
             }
 
             // Check parent
             if (_parent != null && !_parent.IsRaycastLocationValid(sp, eventCamera))
             {
-                FrameCache.Set(this, nameof(IsRaycastLocationValid), false);
+                FrameCache.Set(this, nameof(IsRaycastLocationValid), cacheKey, false);
                 return false;
             }
 
@@ -603,7 +605,7 @@ namespace Coffee.UISoftMask
 
             if (!SoftMaskingEnabled())
             {
-                FrameCache.Set(this, nameof(IsRaycastLocationValid), valid);
+                FrameCache.Set(this, nameof(IsRaycastLocationValid), cacheKey, valid);
                 return valid;
             }
 
@@ -621,7 +623,7 @@ namespace Coffee.UISoftMask
                 Profiler.EndSample();
             }
 
-            FrameCache.Set(this, nameof(IsRaycastLocationValid), valid);
+            FrameCache.Set(this, nameof(IsRaycastLocationValid), cacheKey, valid);
             return valid;
         }
 

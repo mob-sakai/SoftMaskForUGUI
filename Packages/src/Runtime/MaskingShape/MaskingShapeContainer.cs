@@ -66,7 +66,9 @@ namespace Coffee.UISoftMask
         bool ICanvasRaycastFilter.IsRaycastLocationValid(Vector2 sp, Camera eventCamera)
         {
             const string key = nameof(ICanvasRaycastFilter.IsRaycastLocationValid);
-            if (FrameCache.TryGet(this, key, out bool valid))
+            var eventCameraId = eventCamera != null ? eventCamera.GetHashCode() : 0;
+            var cacheKey = (sp, eventCameraId).GetHashCode();
+            if (FrameCache.TryGet(this, key, cacheKey, out bool valid))
             {
                 return valid;
             }
@@ -74,13 +76,13 @@ namespace Coffee.UISoftMask
             // If the mask is owner of the container, skip the raycast.
             if (_mask == null || !_mask.MaskEnabled() || _mask is IMaskingShapeContainerOwner)
             {
-                FrameCache.Set(this, key, true);
+                FrameCache.Set(this, key, cacheKey, true);
                 return true;
             }
 
             valid = IsInside(sp, eventCamera, true);
 
-            FrameCache.Set(this, key, valid);
+            FrameCache.Set(this, key, cacheKey, valid);
             return valid;
         }
 
@@ -102,7 +104,9 @@ namespace Coffee.UISoftMask
 
         public bool IsInside(Vector2 sp, Camera eventCamera, bool defaultValid = false, float threshold = 0.01f)
         {
-            if (FrameCache.TryGet(this, nameof(IsInside), defaultValid ? 0 : 1, out bool valid))
+            var eventCameraId = eventCamera != null ? eventCamera.GetHashCode() : 0;
+            var cacheKey = (sp, eventCameraId, defaultValid, threshold).GetHashCode();
+            if (FrameCache.TryGet(this, nameof(IsInside), cacheKey, out bool valid))
             {
                 return valid;
             }
@@ -124,7 +128,7 @@ namespace Coffee.UISoftMask
                 }
             }
 
-            FrameCache.Set(this, nameof(IsInside), defaultValid ? 0 : 1, valid);
+            FrameCache.Set(this, nameof(IsInside), cacheKey, valid);
             Profiler.EndSample();
 
             return valid;

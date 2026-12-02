@@ -102,7 +102,9 @@ namespace Coffee.UISoftMask
             if (src == null || !src.IsActive()) return false;
             if (!(src is Image || src is RawImage)) return true;
 
-            if (FrameCache.TryGet(src, nameof(AlphaHitTestValid), out bool valid))
+            var eventCameraId = eventCamera != null ? eventCamera.GetHashCode() : 0;
+            var cacheKey = (sp, eventCameraId, threshold).GetHashCode();
+            if (FrameCache.TryGet(src, nameof(AlphaHitTestValid), cacheKey, out bool valid))
             {
                 return valid;
             }
@@ -116,7 +118,7 @@ namespace Coffee.UISoftMask
                 valid = AlphaHitTestValid(rawImage, sp, eventCamera, threshold);
             }
 
-            FrameCache.Set(src, nameof(AlphaHitTestValid), valid);
+            FrameCache.Set(src, nameof(AlphaHitTestValid), cacheKey, valid);
             return valid;
         }
 
