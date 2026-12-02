@@ -1,3 +1,10 @@
+## [3.8.1](https://github.com/mob-sakai/SoftMaskForUGUI/compare/3.8.0...3.8.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* raycast through a Subtract MaskingShape hole fails when another raycast hit a different point earlier in the same frame ([690814a](https://github.com/mob-sakai/SoftMaskForUGUI/commit/690814a49332d9c45168b439376c6030e603d639)), closes [#280](https://github.com/mob-sakai/SoftMaskForUGUI/issues/280)
+
 # [3.8.0](https://github.com/mob-sakai/SoftMaskForUGUI/compare/3.7.0...3.8.0) (2026-11-30)
 
 

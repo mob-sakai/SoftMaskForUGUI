@@ -2,7 +2,7 @@
   "name": "com.coffee.softmask-for-ugui.shadergraph",
   "displayName": "UI Soft Mask - ShaderGraph Support",
   "description": "An extension for UI Soft Mask that adds ShaderGraph support.",
-  "version": "3.8.0",
+  "version": "3.8.1",
   "unity": "2023.2",
   "license": "MIT",
   "repository": {

@@ -2,7 +2,7 @@
   "name": "com.coffee.softmask-for-ugui.textmeshpro-legacy",
   "displayName": "UI Soft Mask - TextMeshPro Support",
   "description": "An extension for UI Soft Mask that adds TextMeshPro support.",
-  "version": "3.8.0",
+  "version": "3.8.1",
   "unity": "2017.3",
   "license": "MIT",
   "repository": {
